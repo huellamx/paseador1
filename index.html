@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Únete a Huella - Conviértete en Paseador Profesional</title>
+    <meta name="description" content="Gana dinero haciendo lo que amas. Únete a la comunidad de paseadores Huella y recupera tu libertad.">
+    
+    <!-- Fuente moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-orange: #F97316; /* Naranja vibrante */
+            --dark-orange: #EA580C;
+            --light-bg: #FFF7ED; /* Crema suave */
+            --text-dark: #1F2937;
+            --text-gray: #4B5563;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILIDADES --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn:hover {
+            background-color: var(--dark-orange);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+        }
+        .highlight { color: var(--primary-orange); }
+        section { padding: 80px 0; }
+
+        /* --- HEADER & LOGO --- */
+        header { 
+            padding: 20px 0; 
+            position: absolute; 
+            width: 100%; 
+            top: 0; 
+            z-index: 10; 
+            background: linear-gradient(to bottom, rgba(255,255,255,0.95), transparent);
+        }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        
+        /* Ajuste específico para que el logo se vea perfecto */
+        .logo img { 
+            height: 60px; 
+            width: auto; 
+            background: white; /* Fondo blanco para evitar transparencias raras */
+            border-radius: 50%; /* Borde redondeado estilo app */
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo-text { font-size: 1.8rem; font-weight: 800; color: var(--primary-orange); letter-spacing: -0.5px; }
+
+        /* --- 1. PROBLEM (El Problema) --- */
+        .hero {
+            background: linear-gradient(135deg, var(--light-bg) 0%, #fff 100%);
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 3.2rem; margin-bottom: 25px; line-height: 1.2; color: var(--text-dark); }
+        .hero p { font-size: 1.3rem; color: var(--text-gray); max-width: 750px; margin: 0 auto 40px; }
+
+        /* --- 2. AGITATION (Agitación) --- */
+        .agitation { background-color: var(--white); text-align: center; }
+        .agitation h2 { font-size: 2.4rem; margin-bottom: 50px; }
+        .pain-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: left; }
+        .pain-card { 
+            padding: 35px; 
+            border-left: 6px solid var(--primary-orange); 
+            background: #FAFAFA; 
+            border-radius: 0 15px 15px 0; 
+            transition: transform 0.3s;
+        }
+        .pain-card:hover { transform: translateX(5px); }
+        .pain-card h3 { margin-bottom: 15px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+
+        /* --- 3. STORY (La Historia/Solución) --- */
+        .story { background-color: var(--light-bg); }
+        .story-content { display: flex; flex-wrap: wrap; align-items: center; gap: 60px; }
+        .story-text { flex: 1; min-width: 300px; }
+        .story-visual { 
+            flex: 1; 
+            min-width: 300px; 
+            height: 450px; 
+            border-radius: 25px; 
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.15);
+            position: relative;
+        }
+        .story-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .story h2 { font-size: 2.4rem; margin-bottom: 25px; }
+        .story p { margin-bottom: 20px; font-size: 1.15rem; color: var(--text-gray); }
+
+        /* --- 4. TRANSFORMATION (Transformación/Prueba Social) --- */
+        .testimonials { text-align: center; background: white; }
+        .testimonials h2 { margin-bottom: 60px; font-size: 2.4rem; }
+        .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { 
+            background: white; 
+            padding: 40px 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06); 
+            text-align: left; 
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            border: 1px solid #f0f0f0;
+        }
+        .review-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 4px solid var(--light-bg);
+        }
+        .stars { color: #FFC107; margin-bottom: 15px; font-size: 1.2rem; }
+        .author { font-weight: 700; margin-top: 20px; display: block; color: var(--primary-orange); font-size: 0.95rem; }
+
+        /* --- 5. OFFER (La Oferta Irresistible) --- */
+        .offer-section { background-color: var(--light-bg); text-align: center; }
+        .offer-box {
+            background: white;
+            border-radius: 30px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px solid var(--primary-orange);
+        }
+        .offer-list { 
+            list-style: none; 
+            text-align: left; 
+            max-width: 500px; 
+            margin: 40px auto; 
+            display: inline-block;
+        }
+        .offer-list li { 
+            margin-bottom: 15px; 
+            font-size: 1.1rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            color: var(--text-dark);
+        }
+        .check-icon { 
+            background: var(--primary-orange); 
+            color: white; 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        /* --- 6. RESPONSE (Llamado a la Acción Final) --- */
+        .response { 
+            background: var(--primary-orange); 
+            color: white; 
+            text-align: center; 
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .response h2 { font-size: 2.8rem; margin-bottom: 20px; position: relative; z-index: 2; }
+        .response p { font-size: 1.3rem; margin-bottom: 50px; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
+        .btn-white { 
+            background: white; 
+            color: var(--primary-orange); 
+            font-size: 1.3rem; 
+            padding: 20px 50px;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-white:hover { background: #fff5eb; color: var(--dark-orange); }
+        
+        /* Decoración de fondo sutil */
+        .paw-bg {
+            position: absolute;
+            opacity: 0.05;
+            width: 300px;
+            height: 300px;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C10.9 2 10 2.9 10 4C10 5.1 10.9 6 12 6C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2ZM6 5C4.9 5 4 5.9 4 7C4 8.1 4.9 9 6 9C7.1 9 8 8.1 8 7C8 5.9 7.1 5 6 5ZM18 5C16.9 5 16 5.9 16 7C16 8.1 16.9 9 18 9C19.1 9 20 8.1 20 7C20 5.9 19.1 5 18 5ZM12 8C8.13 8 5 11.13 5 15C5 18.87 8.13 22 12 22C15.87 22 19 18.87 19 15C19 11.13 15.87 8 12 8Z"/></svg>');
+            background-repeat: no-repeat;
+        }
+        .paw-1 { top: -50px; left: -50px; transform: rotate(-20deg); }
+        .paw-2 { bottom: -50px; right: -50px; transform: rotate(20deg); }
+
+        /* --- FOOTER --- */
+        footer { text-align: center; padding: 40px 0; color: var(--text-gray); font-size: 0.9rem; background: #fafafa; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .story-content { flex-direction: column; }
+            .story-visual { width: 100%; height: 300px; }
+            .response h2 { font-size: 2rem; }
+            .btn { width: 100%; padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header con Logo Huella -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <!-- LOGO INTEGRADO CORRECTAMENTE -->
+                <img src="https://i.ibb.co/8LNrrDq4/logo.jpg" alt="logo" border="0" />
+                <span class="logo-text">Huella</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. PROBLEM (El Problema) -->
+    <section class="hero">
+        <div class="container">
+            <h1>¿Amas a los perros pero <br><span class="highlight">tu trabajo actual te apaga?</span></h1>
+            <p>Deja de contar las horas frente a una computadora. Imagina ganar dinero mientras disfrutas del aire libre, haces ejercicio y recibes amor incondicional todos los días.</p>
+            <a href="https://wa.me/523329598969?text=Hola,%20quiero%20ser%20Paseador%20Huella" class="btn">Quiero ser Paseador Huella</a>
+        </div>
+    </section>
+
+    <!-- 2. AGITATION (Agitación del dolor) -->
+    <section class="agitation">
+        <div class="container">
+            <h2>La realidad que muchos ignoran:</h2>
+            <div class="pain-points">
+                <div class="pain-card">
+                    <h3>😓 Estrés Crónico</h3>
+                    <p>Pasar 8+ horas bajo luces artificiales, ruido de oficina y presión constante está afectando tu salud mental y física sin que te des cuenta.</p>
+                </div>
+                <div class="pain-card">
+                    <h3> Esclavo del Reloj</h3>
+                    <p>No puedes ir al médico, recoger a tus hijos o simplemente disfrutar un día soleado sin tener que "pedir permiso" como si fueras niño.</p>
+                </div>
+                <div class="pain-card">
+                    <h3> Sueldo Techo</h3>
+                    <p>Haces más trabajo cada año, pero tu paga sigue siendo la misma. No hay crecimiento real ni libertad financiera.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. STORY (La Historia / Solución) -->
+    <section class="story">
+        <div class="container story-content">
+            <!-- IMAGEN 1: Paseador feliz -->
+            <div class="story-visual">
+                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" 
+                     alt="Paseador feliz con perro en el parque"
+                     loading="lazy">
+            </div>
+            <div class="story-text">
+                <h2>Descubre la libertad de <span class="highlight">Huella</span></h2>
+                <p>Hace poco, cientos de personas decidieron cambiar la oficina por el parque. Se unieron a <strong>Huella</strong> no solo para ganar un extra, sino para recuperar su tiempo y su salud.</p>
+                <p>Nuestra app conecta a dueños de mascotas que confían ciegamente en ti, con paseadores que buscan flexibilidad real. Tú eliges cuándo trabajar, qué rutas tomar y cuánto ganar.</p>
+                <p><strong>No es solo un paseo, es tu nuevo estilo de vida.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TRANSFORMATION (Transformación / Prueba Social) -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Ellos ya cambiaron su rutina</h2>
+            <div class="review-grid">
+                
+                <!-- Testimonio 1 -->
+                <div class="review-card">
+                    <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=150&q=80" 
+                         alt="Carlos M." 
+                         class="review-avatar"
+                         loading="lazy">
+                    <div class="stars">★★★★★</div>
+                    <p>"Antes trabajaba en telemarketing y estaba agotado. Ahora paseo a 'Max' y 'Luna' todas las mañanas. Gano mejor y llego a casa feliz."</p>
+                    <span class="author">- Carlos M., Paseador Huella</span>
+                </div>
+
+                <!-- Testimonio 2 -->
+                <div class="review-card">
+                    <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=150&q=80" 
+                         alt="Sofía R." 
+                         class="review-avatar"
+                         loading="lazy">
+                    <div class="stars">★★★★★</div>
+                    <p>"La app es súper fácil de usar. Me encanta que puedo decidir mis horarios alrededor de mis clases en la universidad."</p>
+                    <span class="author">- Sofía R., Estudiante y Paseadora</span>
+                </div>
+
+                <!-- Testimonio 3 -->
+                <div class="review-card">
+                    <div style="width: 70px; height: 70px; background: var(--light-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 20px;"></div>
+                    <div class="stars">★★★★★</div>
+                    <p>"Lo mejor es la comunidad. Los dueños son muy respetuosos y los perritos... ¡bueno, ellos son la mejor parte del día!"</p>
+                    <span class="author">- Jorge L., Paseador Huella</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. OFFER (La Oferta Irresistible) -->
+    <section class="offer-section">
+        <div class="container">
+            <div class="offer-box">
+                <h2 style="font-size: 2.2rem; margin-bottom: 10px;">¿Qué obtienes al unirte?</h2>
+                <p style="color: var(--text-gray); margin-bottom: 30px;">No es solo una app, es una herramienta completa para tu negocio.</p>
+                
+                <ul class="offer-list">
+                    <li><span class="check-icon">✓</span> Pagos seguros y puntuales cada semana.</li>
+                    <!-- SE ELIMINÓ LA LÍNEA DEL SEGURO -->
+                    <li><span class="check-icon">✓</span> Flexibilidad total: tú decides tus horarios.</li>
+                    <li><span class="check-icon">✓</span> Soporte 24/7 y comunidad de paseadores activos.</li>
+                    <li><span class="check-icon">✓</span> Sin costos ocultos ni mensualidades.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. RESPONSE (Llamado a la Acción Final) -->
+    <section class="response">
+        <div class="paw-bg paw-1"></div>
+        <div class="paw-bg paw-2"></div>
+        
+        <div class="container">
+            <h2>¿Listo para empezar tu aventura?</h2>
+            <p>El registro es gratuito, seguro y toma menos de 5 minutos. <br>Los cupos en tu zona son limitados para garantizar calidad.</p>
+            
+            <!-- BOTÓN WHATSAPP CONFIGURADO -->
+            <a href="https://wa.me/523329598969?text=Hola,%20me%20interesa%20ser%20Paseador%20Huella.%20¿Me%20dan%20más%20información?" 
+               class="btn btn-white" 
+               target="_blank">
+               ¡Registrarme por WhatsApp! 
+            </a>
+            
+            <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8;">🔒 Tus datos están protegidos por Huella</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Huella App. Todos los derechos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Diseñado para amantes de los animales.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
